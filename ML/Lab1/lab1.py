@@ -24,3 +24,11 @@ df = pd.read_csv(DATA / "apartments.csv")
 # Exercise 3
 
 print(df.describe())
+# Cheapest - 4.500000e+05
+# Most expensive - 5.460000e+06
+# Average - 3.061000e+06
+
+
+
+# Exercise 4
+
