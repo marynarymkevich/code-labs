@@ -69,3 +69,47 @@ plt.title("Apartment Price vs. Area")
 plt.show()
 # What pattern do you see? Larger apartments generally cost more, but there is some spread/variance because other factors
 # (district, distance to center, or condition) also affect price.
+
+
+
+# Exercise 8
+
+from sklearn.linear_model import LinearRegression
+
+X = df[["area_m2"]]
+y = df["price_kr"]
+
+model = LinearRegression()
+model.fit(X, y)
+
+print("coef_:", model.coef_)
+print("intercept_:", model.intercept_)
+
+# What does the coefficient mean in kronor?
+# Each additional m² adds about 38000 kr to the predicted apartment price.
+# intercept_ (about 494000 kr) is where the straight line starts on the price axis.
+
+
+
+# Exercise 9
+
+pred_70 = model.predict(pd.DataFrame({"area_m2": [70]}))
+print("Predicted price for 70 m2:", pred_70[0])
+# Predicted price for 70 m2: 3166354.936894791
+
+
+
+# Exercise 10
+
+new_areas = pd.DataFrame({"area_m2": [30, 70, 120]})
+predictions = model.predict(new_areas)
+
+for area, price in zip(new_areas["area_m2"], predictions):
+    print(f"{area} m2 -> {price:.2f} kr")
+
+diff_120_70 = predictions[2] - predictions[1]
+print("Difference (120 vs 70 m2):", diff_120_70)
+print("50 * coef_:", 50 * model.coef_[0])
+
+# Yes, the differences match the coefficient, a straight line has constant slope,
+# so each extra m² adds coef_ about 38172 kr, and +50 m² adds about 1908604 kr.
