@@ -112,4 +112,4 @@ print("Difference (120 vs 70 m2):", diff_120_70)
 print("50 * coef_:", 50 * model.coef_[0])
 
 # Yes, the differences match the coefficient, a straight line has constant slope,
-# so each extra m² adds coef_ about 38172 kr, and +50 m² adds about 1908604 kr.
+# so each extra m² adds coef_ about 38172 kr, and +50 m² adds about 1908604 kr
