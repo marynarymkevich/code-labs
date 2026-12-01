@@ -2,6 +2,10 @@ from pathlib import Path
 import pandas as pd
 from sklearn.model_selection import train_test_split
 from sklearn.linear_model import LinearRegression, LogisticRegression
+from sklearn.tree import DecisionTreeClassifier, export_text
+from sklearn.cluster import KMeans
+from sklearn.preprocessing import StandardScaler
+from sklearn.neighbors import KNeighborsClassifier
 
 DATA = Path(__file__).parent
 apartments = pd.read_csv(DATA / "apartments.csv")
@@ -91,4 +95,53 @@ print("Test accuracy:", clf.score(Xc_test, yc_test))
 
 # Exercise 8
 
-# probs = clf.predict_proba(Xc_test)
+probs = clf.predict_proba(Xc_test.head(5))
+preds = clf.predict(Xc_test.head(5))
+
+for i in range(len(preds)):
+    print(f"Customer {i}: proba={probs[i].round(3)}, pred={preds[i]}")
+
+# Two numbers in each row are the probability of staying and the probability of leaving
+
+
+
+# Exercise 9
+
+tree = DecisionTreeClassifier(max_depth=3, random_state=42)
+tree.fit(Xc_train, yc_train)
+
+print("Logistic regression accuracy:", clf.score(Xc_test, yc_test))
+print("Decision tree accuracy:", tree.score(Xc_test, yc_test))
+
+# Both models get almost the same accuracy
+
+
+
+# Exercise 10
+
+print(export_text(tree, feature_names=list(Xc.columns)))
+
+# The first question is days_since_last_order <= 185.5
+
+
+
+# Exercise 11
+
+cluster_cols = ["orders_last_year", "avg_order_value"]
+scaler = StandardScaler()
+X_scaled = scaler.fit_transform(churn[cluster_cols])
+
+kmeans = KMeans(n_clusters=3, n_init=10, random_state=42)
+churn["cluster"] = kmeans.fit_predict(X_scaled)
+
+print(churn["cluster"].value_counts())
+print(churn.groupby("cluster")[["orders_last_year", "avg_order_value", "churned"]].mean())
+
+# Cluster 0: 527, lowest orders 5.633776, moderate order value 456.333966, highest churn 0.210626
+# Cluster 1: 291, highest orders 11.079038, moderate order value 460.463918, lowest churn 0.096220
+# Cluster 2: 182, moderate orders 7.763736, big order value 960.219780, moderate churn 0.148352
+
+
+
+# Exercise 12
+
