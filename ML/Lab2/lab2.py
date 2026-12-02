@@ -145,3 +145,9 @@ print(churn.groupby("cluster")[["orders_last_year", "avg_order_value", "churned"
 
 # Exercise 12
 
+for k in [1, 5, 15]:
+    knn = KNeighborsClassifier(n_neighbors=k)
+    knn.fit(Xc_train, yc_train)
+    print(f"k={k}: {knn.score(Xc_test, yc_test)}")
+
+# k=5 and k=15 are best - 0.83 vs 0.745 for k=1
