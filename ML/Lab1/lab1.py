@@ -52,10 +52,10 @@ print(avg_price_by_district)
 
 # a) Supervised — Regression
 # b) Supervised - Classification
-# c) Unsupervised — Classification
+# c) Unsupervised
 # d) Supervised — Regression
 # e) Supervised — Classification
-# f) Unsupervised  — Classification
+# f) Unsupervised
 
 
 
@@ -113,3 +113,23 @@ print("50 * coef_:", 50 * model.coef_[0])
 
 # Yes, the differences match the coefficient, a straight line has constant slope,
 # so each extra m² adds coef_ about 38172 kr, and +50 m² adds about 1908604 kr
+
+
+
+# Exercise 11
+
+X2 = df[["area_m2", "distance_center_km"]]
+model_2f = LinearRegression()
+model_2f.fit(X2, y)
+
+apartments_2f = pd.DataFrame({
+    "area_m2": [70, 70],
+    "distance_center_km": [1, 8],
+})
+preds_2f = model_2f.predict(apartments_2f)
+
+print("1 km from center:", round(preds_2f[0]))
+print("8 km from center:", round(preds_2f[1]))
+print("Difference:", round(preds_2f[0] - preds_2f[1]))
+
+# About 3503000 kr vs 2714000 kr -> ~789000 kr cheaper at 8 km from the center
