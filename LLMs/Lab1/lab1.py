@@ -1,4 +1,5 @@
 import ollama
+import time
 
 MODEL = "llama3.2"
 
@@ -96,3 +97,28 @@ print("Python count:", "strawberry".count("r"))
 # until the sentence is finished. The temperature decides how random those
 # choices are: low gives more normal, predictable answers, and high makes
 # them more varied and sometimes a bit weird.
+
+
+# Exercise 10 (challenge)
+questions = [
+    "Explain what a database index is in two sentences.",
+    "How many times does the letter r appear in the word strawberry?",
+    "Give three tips for learning Python.",
+]
+
+for model_name in ["llama3.2", "llama3.2:1b"]:
+    print(f"\n=== Model: {model_name} ===")
+    for q in questions:
+        start = time.perf_counter()
+        response = ollama.chat(
+            model=model_name,
+            messages=[{"role": "user", "content": q}],
+        )
+        elapsed = time.perf_counter() - start
+        print(f"\nQ: {q}")
+        print(f"Time: {elapsed:.2f}s")
+        print(f"A: {response.message.content}")
+
+# llama3.2:1b is faster (0.44s vs 0.71s on strawberry, 6.80s vs 10.30s on Python tips).
+# Both got the strawberry question wrong (said 2 instead of 3).
+# llama3.2 gave slightly better answers on the Python tips; 1b invented a fake site called "PicoTrends".
