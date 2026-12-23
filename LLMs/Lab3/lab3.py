@@ -47,10 +47,6 @@ data = json.loads(response.message.content)
 print(data)
 
 
-from typing import Literal
-from pydantic import BaseModel, Field
-
-
 # Exercise 3
 class Ticket(BaseModel):
     category: Literal["booking", "repair", "complaint", "damage", "other"]
